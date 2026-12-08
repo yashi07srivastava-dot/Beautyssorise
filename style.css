@@ -1,0 +1,529 @@
+/* ============================================================
+   style.css
+   Palette: blush pink, cream, muted rose, subtle gold accents
+   ============================================================ */
+
+/* --- 1. CSS variables: change colours here in one place --- */
+:root {
+  --blush: #f8e1e4;        /* soft blush pink */
+  --cream: #fdf8f3;        /* warm cream background */
+  --rose: #c48b94;         /* muted rose */
+  --rose-dark: #a86b76;    /* deeper rose for hover */
+  --gold: #c9a96e;         /* subtle gold accent */
+  --text: #4a3f42;         /* soft dark text */
+  --muted: #8a7b7f;        /* muted text */
+  --white: #ffffff;
+  --shadow: 0 10px 30px rgba(120, 80, 90, 0.12);
+  --radius: 20px;
+}
+
+/* --- 2. Base page styles --- */
+html {
+  scroll-behavior: smooth;       /* smooth scrolling for anchor links */
+  scroll-padding-top: 90px;      /* stops the fixed navbar covering section titles */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--text);
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Generic section spacing */
+.section-padding {
+  padding: 90px 0;
+}
+
+.section-blush {
+  background-color: var(--blush);
+}
+
+/* Small uppercase label above headings */
+.eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--rose-dark);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  margin-bottom: 0.5rem;
+}
+
+.section-text {
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+/* Small decorative gold line under section titles */
+.gold-divider {
+  width: 70px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), #e8d3a8);
+  border-radius: 3px;
+  margin: 1rem auto 2rem;
+}
+
+/* --- 3. Navigation bar --- */
+.site-navbar {
+  background-color: rgba(253, 248, 243, 0.95);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  padding: 0.9rem 0;
+  transition: box-shadow 0.3s ease;
+}
+
+/* Added by script.js when the page is scrolled down */
+.site-navbar.scrolled {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.brand-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--text) !important;
+}
+
+.nav-link-custom {
+  color: var(--text) !important;
+  font-weight: 500;
+  padding: 0.5rem 0.9rem !important;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* Underline animation on hover */
+.nav-link-custom::after {
+  content: '';
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 2px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.nav-link-custom:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-link-custom:hover {
+  color: var(--rose-dark) !important;
+}
+
+.navbar-toggler {
+  border: none;
+  box-shadow: none !important;
+}
+
+/* --- 4. Buttons --- */
+.btn-gold {
+  background-color: var(--gold);
+  color: var(--white);
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+  background-color: #b8955a;
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(201, 169, 110, 0.35);
+}
+
+.btn-rose {
+  background-color: var(--rose);
+  color: var(--white);
+  border: none;
+  padding: 0.55rem 1.4rem;
+  transition: all 0.3s ease;
+}
+
+.btn-rose:hover {
+  background-color: var(--rose-dark);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* --- 5. Hero section --- */
+.hero-section {
+  background: linear-gradient(135deg, #fdf8f3 0%, var(--blush) 60%, #f3d3d8 100%);
+  padding: 120px 0 90px;
+  overflow: hidden;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  line-height: 1.2;
+  margin-bottom: 1.2rem;
+}
+
+.hero-text {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 540px;
+}
+
+/* Decorative visual panel on the right side of the hero */
+.hero-visual {
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.6;
+}
+
+.orb-one {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, #f6d6dc, #e8b8c1);
+  top: 0;
+  right: 10%;
+  animation: float 6s ease-in-out infinite;
+}
+
+.orb-two {
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, #f3e2bf, var(--gold));
+  bottom: 5%;
+  left: 10%;
+  opacity: 0.35;
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+.hero-card {
+  position: relative;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+  max-width: 380px;
+  text-align: center;
+}
+
+.hero-card-icon {
+  font-size: 2.5rem;
+  color: var(--gold);
+}
+
+.hero-card h3 {
+  font-size: 1.5rem;
+  margin: 0.8rem 0;
+}
+
+.hero-card p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+/* Gentle up-and-down motion for the orbs */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+/* --- 6. Featured strip under the hero --- */
+.featured-strip {
+  background-color: var(--white);
+  padding: 2rem 0;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.featured-item {
+  padding: 1rem;
+  border-radius: 16px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.featured-item:hover {
+  background-color: var(--cream);
+  transform: translateY(-4px);
+}
+
+.featured-item span {
+  font-size: 1.8rem;
+}
+
+.featured-item p {
+  margin: 0.4rem 0 0;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* --- 7. Product cards --- */
+.product-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(120, 80, 90, 0.18);
+}
+
+/* Image area: gradient placeholder with an emoji icon */
+.product-image {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-image span {
+  font-size: 4rem;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+/* Each category gets its own soft gradient */
+.img-makeup   { background: linear-gradient(135deg, #f8d7de, #e9b3bd); }
+.img-bindi    { background: linear-gradient(135deg, #fbe3d6, #e9b59a); }
+.img-bangles  { background: linear-gradient(135deg, #f5ead0, #dcc08c); }
+.img-hair     { background: linear-gradient(135deg, #f2dfe9, #d6b1c7); }
+.img-jewellery{ background: linear-gradient(135deg, #f7efe2, #d9bd86); }
+.img-skincare { background: linear-gradient(135deg, #e9f1ea, #bcd3bf); }
+
+.product-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-body h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-body p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  flex-grow: 1;
+  margin-bottom: 1.2rem;
+}
+
+.product-body .btn {
+  align-self: flex-start;
+}
+
+/* --- 8. Category spotlight (shown after clicking Explore Category) --- */
+.spotlight-box {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.5rem;
+  border-left: 5px solid var(--gold);
+}
+
+.spotlight-icon {
+  font-size: 5rem;
+  background: var(--blush);
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.spotlight-title {
+  font-size: 1.9rem;
+  margin-bottom: 0.6rem;
+}
+
+.spotlight-list {
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+.spotlight-list li {
+  margin-bottom: 0.3rem;
+}
+
+/* --- 9. Contact section --- */
+.contact-box {
+  background: linear-gradient(135deg, var(--white), var(--blush));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 3.5rem 2rem;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* --- 10. FAQ accordion --- */
+.faq-item {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(120, 80, 90, 0.08);
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 1.2rem 1.5rem;
+  text-align: left;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.faq-question:hover {
+  color: var(--rose-dark);
+}
+
+.faq-icon {
+  font-size: 1.5rem;
+  color: var(--gold);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+/* Answer panel is hidden by default; script.js adds .open to show it */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.faq-answer p {
+  padding: 0 1.5rem 1.2rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+.faq-item.open .faq-answer {
+  max-height: 300px;
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+}
+
+/* --- 11. Footer --- */
+.site-footer {
+  background-color: var(--text);
+  color: #e8dde0;
+  padding: 2.5rem 0;
+}
+
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--white);
+}
+
+.footer-note {
+  font-size: 0.85rem;
+  color: #bfb1b5;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* --- 12. Scroll reveal animation (fades elements in) --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- 13. Responsive tweaks --- */
+
+/* Tablets */
+@media (max-width: 991px) {
+  .section-padding {
+    padding: 70px 0;
+  }
+
+  .hero-section {
+    padding: 100px 0 70px;
+  }
+
+  .hero-visual {
+    min-height: 300px;
+  }
+}
+
+/* Phones */
+@media (max-width: 575px) {
+  .section-padding {
+    padding: 55px 0;
+  }
+
+  .hero-section {
+    padding: 90px 0 50px;
+  }
+
+  .product-image {
+    height: 170px;
+  }
+
+  .spotlight-box {
+    padding: 1.5rem;
+  }
+
+  .contact-box {
+    padding: 2.5rem 1.2rem;
+  }
+
+  .faq-question {
+    font-size: 0.95rem;
+    padding: 1rem;
+  }
+
+  .faq-answer p {
+    padding: 0 1rem 1rem;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<!-- The <!DOCTYPE html> line tells the browser this is an HTML5 document. -->
+<html lang="en">
+<head>
+  <!-- Character encoding so special characters (like "&") display correctly -->
+  <meta charset="UTF-8">
+  <!-- Makes the site scale properly on phones and tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Beauty & Accessories Store - a showcase website for an academic project.">
+  <title>Beauty & Accessories Store</title>
+
+  <!-- Google Fonts: an elegant serif for headings and a clean sans-serif for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS (CDN) - gives us the grid, navbar, and utility classes -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Our own styles (loaded AFTER Bootstrap so we can override it) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION BAR
+       - "sticky-top" keeps the bar visible while scrolling.
+       - The hamburger button (navbar-toggler) appears on small screens.
+       ============================================================ -->
+  <nav class="navbar navbar-expand-lg sticky-top site-navbar" id="navbar">
+    <div class="container">
+      <!-- Brand name: generic title only, no logo -->
+      <a class="navbar-brand brand-text" href="#home">Beauty &amp; Accessories Store</a>
+
+      <!-- Hamburger button for mobile -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNav" aria-controls="mainNav"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu links (collapses into the hamburger on mobile) -->
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#about">About Us</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-custom" href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       1. HOMEPAGE / HERO SECTION
+       ============================================================ -->
+  <header id="home" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <!-- Text side -->
+        <div class="col-lg-6 text-center text-lg-start reveal">
+          <p class="eyebrow">Everyday Beauty Essentials</p>
+          <h1 class="hero-title">Your Everyday Beauty &amp; Accessories Destination</h1>
+          <p class="hero-text">
+            Discover a warm, welcoming collection of everyday cosmetics, traditional
+            essentials, jewellery, and hair accessories. Find something simple, elegant,
+            and easy to love for every day of the week.
+          </p>
+          <!-- This button scrolls smoothly to the Products section -->
+          <a href="#products" class="btn btn-gold btn-lg rounded-pill px-4 mt-3">Shop Categories</a>
+        </div>
+
+        <!-- Decorative visual side (no real photos, just styled panels) -->
+        <div class="col-lg-6 reveal">
+          <div class="hero-visual">
+            <div class="hero-orb orb-one"></div>
+            <div class="hero-orb orb-two"></div>
+            <div class="hero-card">
+              <span class="hero-card-icon">&#10024;</span>
+              <h3>Curated for Everyday Elegance</h3>
+              <p>Soft tones, timeless pieces, and essentials you reach for again and again.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Featured categories strip (quick highlights under the hero) -->
+  <section class="featured-strip">
+    <div class="container">
+      <div class="row g-3 text-center">
+        <div class="col-6 col-md-3 reveal">
+          <div class="featured-item"><span>&#128132;</span><p>Bindi &amp; Kumkum</p></div>
+        </div>
+        <div class="col-6 col-md-3 reveal">
+          <div class="featured-item"><span>&#128065;</span><p>Kajal &amp; Eyeliner</p></div>
+        </div>
+        <div class="col-6 col-md-3 reveal">
+          <div class="featured-item"><span>&#128141;</span><p>Bangles &amp; Chudi</p></div>
+        </div>
+        <div class="col-6 col-md-3 reveal">
+          <div class="featured-item"><span>&#127872;</span><p>Hair Accessories</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2. ABOUT US
+       ============================================================ -->
+  <section id="about" class="section-padding">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center reveal">
+          <p class="eyebrow">About Us</p>
+          <h2 class="section-title">A Neighbourhood Shop for Everyday Beauty</h2>
+          <div class="gold-divider"></div>
+          <p class="section-text">
+            This is a neighbourhood retail shop offering everyday cosmetics, beauty essentials,
+            jewellery, and fashion accessories. From classic bindis and kajal to bangles,
+            hair clips, and fashion jewellery, the goal is to provide simple, useful, and
+            attractive products for daily life.
+          </p>
+          <p class="section-text">
+            Every product category is presented here in a clear and friendly way, so you can
+            easily explore what is available and find something that suits your style.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3. PRODUCTS / SERVICES
+       Each card has an image area, description, and an "Explore Category" button.
+       The button's data-category attribute is read by script.js.
+       ============================================================ -->
+  <section id="products" class="section-padding section-blush">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <p class="eyebrow">Our Categories</p>
+        <h2 class="section-title">Explore by Category</h2>
+        <div class="gold-divider"></div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Card 1 -->
+        <div class="col-sm-6 col-lg-4 reveal">
+          <article class="product-card">
+            <!-- Image area: a styled placeholder. To use a real royalty-free photo,
+                 replace the inner div with <img src="YOUR_IMAGE_URL" alt="Makeup essentials"> -->
+            <div class="product-image img-makeup"><span>&#128132;</span></div>
+            <div class="product-body">
+              <h3>Makeup Essentials</h3>
+              <p>Lipsticks, mascara, eyeliner, and everyday basics for a polished look.</p>
+              <button class="btn btn-rose rounded-pill explore-btn" data-category="makeup">Explore Category</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-sm-6 col-lg-4 reveal">
+          <article class="product-card">
+            <div class="product-image img-bindi"><span>&#128065;</span></div>
+            <div class="product-body">
+              <h3>Bindi &amp; Kajal</h3>
+              <p>Traditional bindis, kumkum, and kajal for classic everyday beauty.</p>
+              <button class="btn btn-rose rounded-pill explore-btn" data-category="bindi">Explore Category</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-sm-6 col-lg-4 reveal">
+          <article class="product-card">
+            <div class="product-image img-bangles"><span>&#128141;</span></div>
+            <div class="product-body">
+              <h3>Bangles &amp; Chudi</h3>
+              <p>Colourful chudi, bangles, and bracelets to complete any outfit.</p>
+              <button class="btn btn-rose rounded-pill explore-btn" data-category="bangles">Explore Category</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-sm-6 col-lg-4 reveal">
+          <article class="product-card">
+            <div class="product-image img-hair"><span>&#127872;</span></div>
+            <div class="product-body">
+              <h3>Hair Accessories</h3>
+              <p>Hairbands, headbands, clips, and pins for every hairstyle.</p>
+              <button class="btn btn-rose rounded-pill explore-btn" data-category="hair">Explore Category</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-sm-6 col-lg-4 reveal">
+          <article class="product-card">
+            <div class="product-image img-jewellery"><span>&#128142;</span></div>
+            <div class="product-body">
+              <h3>Fashion Jewellery</h3>
+              <p>Earrings, necklaces, rings, and everyday statement accessories.</p>
+              <button class="btn btn-rose rounded-pill explore-btn" data-category="jewellery">Explore Category</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-sm-6 col-lg-4 reveal">
+          <article class="product-card">
+            <div class="product-image img-skincare"><span>&#127800;</span></div>
+            <div class="product-body">
+              <h3>Skincare &amp; Creams</h3>
+              <p>Face creams, moisturizers, and basic personal care essentials.</p>
+              <button class="btn btn-rose rounded-pill explore-btn" data-category="skincare">Explore Category</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Category spotlight: filled in by script.js when an "Explore Category" button is clicked -->
+      <div id="spotlight" class="spotlight-box mt-5 reveal">
+        <div class="row align-items-center g-4">
+          <div class="col-md-4 text-center">
+            <div class="spotlight-icon" id="spotlightIcon">&#128132;</div>
+          </div>
+          <div class="col-md-8">
+            <p class="eyebrow mb-1">Category Spotlight</p>
+            <h3 id="spotlightTitle" class="spotlight-title">Makeup Essentials</h3>
+            <p id="spotlightText" class="mb-3"></p>
+            <ul id="spotlightList" class="spotlight-list"></ul>
+            <p class="small text-muted mb-0">
+              Illustrative listings only. No prices or stock availability are shown.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4. CONTACT SECTION
+       No form, no address, no phone, no email, no map.
+       ============================================================ -->
+  <section id="contact" class="section-padding">
+    <div class="container">
+      <div class="contact-box text-center reveal">
+        <p class="eyebrow">Contact</p>
+        <h2 class="section-title">Get in Touch</h2>
+        <div class="gold-divider"></div>
+        <p class="section-text mb-0">
+          For inquiries, please visit the local store in person.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5. FAQ SECTION (custom accordion handled by script.js)
+       ============================================================ -->
+  <section id="faq" class="section-padding section-blush">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="text-center mb-5 reveal">
+            <p class="eyebrow">FAQ</p>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="gold-divider"></div>
+          </div>
+
+          <!-- Each faq-item has a question button and a hidden answer panel -->
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">
+              What types of products are available?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Products include bindi and kumkum, kajal and eyeliner, lipstick and basic makeup,
+                 face creams and moisturizers, chudi and bangles, hair accessories, and fashion jewellery.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">
+              Do you sell beauty and fashion accessories?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. The showcase covers both beauty essentials and fashion accessories,
+                 such as jewellery, hair clips, and bangles.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">
+              Is this website an online shopping platform?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>No. This is a showcase website created for an academic project. It is not an
+                 operational e-commerce website, and products cannot be purchased online here.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button class="faq-question" aria-expanded="false">
+              Can I visit the store to explore products?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes, visiting the local store in person is the way to explore products.
+                 This website does not list addresses or contact details.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container text-center">
+      <p class="mb-2 footer-brand">Beauty &amp; Accessories Store</p>
+      <p class="footer-note mb-0">
+        Academic project website. Business identity and contact information have been intentionally withheld.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JavaScript bundle (CDN) - needed for the hamburger menu to open and close -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Our own JavaScript (loaded last so the HTML elements exist first) -->
+  <script src="script.js"></script>
+</body>
+</html>
